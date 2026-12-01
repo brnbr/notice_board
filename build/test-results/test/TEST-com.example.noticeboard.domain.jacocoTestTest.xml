@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.noticeboard.domain.jacocoTestTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-12-01T10:38:38.690Z" hostname="DESKTOP-H884TVK" time="0.224">
+  <properties/>
+  <testcase name="addd()" classname="com.example.noticeboard.domain.jacocoTestTest" time="0.13">
+    <failure message="java.lang.AssertionError: T" type="java.lang.AssertionError">java.lang.AssertionError: T
+	at com.example.noticeboard.domain.jacocoTestTest.addd(jacocoTestTest.java:11)
+</failure>
+  </testcase>
+  <testcase name="manyakk()" classname="com.example.noticeboard.domain.jacocoTestTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
