@@ -7,11 +7,12 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "dev" ]  # PR 대상 브랜치
     types: [ opened, synchronize, reopened ]  # PR 생성, 커밋 추가(수정), 재오픈
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || github.base_ref == 'main' || startsWith(github.head_ref, 'feat/')
 
     runs-on: ubuntu-latest
     permissions:
