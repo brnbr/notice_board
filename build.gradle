@@ -25,11 +25,12 @@ tasks.named('test') {
 }
 
 jacocoTestReport {
+    dependsOn test  //리포트 전에 테스트 실행
 
     reports {
-        xml.required = false  // 결과 보고서 타입
+        xml.required = false  //결과 보고서 타입
         csv.required = false
-        xml.required = true  // 저장 경로는 디폴트 build/reports/jacoco/test/
+        xml.required = true  //저장 경로는 디폴트 build/reports/jacoco/test/
     }
 
     afterEvaluate {  //결과 리포트에서 제외할 클래스
@@ -48,7 +49,8 @@ jacocoTestReport {
 }
 
 jacocoTestCoverageVerification {  //코드 커버리지 측정 기준 설정
-    // 검증 task는 리포트의 제외 목록을 공유하지 않으므로 같은 대상을 넘겨준다
+    dependsOn jacocoTestReport  //검증 전에 테스트 + 리포트 실행
+
     afterEvaluate {
         classDirectories.setFrom(jacocoTestReport.classDirectories)
     }
