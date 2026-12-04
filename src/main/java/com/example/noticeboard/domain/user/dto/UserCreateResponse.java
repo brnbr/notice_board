@@ -10,6 +10,6 @@ public record UserCreateResponse(
         LocalDate registerDate
 ) {
     public UserCreateResponse(User user) {
-        this(user.getNickname(), user.getEmail(), user.getDate());
+        this(user.getNickname(), user.getEmail(), user.getCreatedDate());
     }
 }
