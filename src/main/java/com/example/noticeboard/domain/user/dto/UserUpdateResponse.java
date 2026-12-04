@@ -1,7 +1,15 @@
 package com.example.noticeboard.domain.user.dto;
 
-public record UserUpdateResponse(
-        String nickname
+import com.example.noticeboard.domain.user.entity.User;
 
+import java.time.LocalDate;
+
+public record UserUpdateResponse(
+        String nickname,
+        LocalDate updatedDate
 ) {
+    public UserUpdateResponse(User user) {
+        this(user.getNickname(), user.getUpdatedDate());
+    }
 }
+
