@@ -1,9 +1,6 @@
 package com.example.noticeboard.domain.user.controller;
 
-import com.example.noticeboard.domain.user.dto.UserFindRequest;
-import com.example.noticeboard.domain.user.dto.UserFindResponse;
-import com.example.noticeboard.domain.user.dto.UserUpdateRequest;
-import com.example.noticeboard.domain.user.dto.UserUpdateResponse;
+import com.example.noticeboard.domain.user.dto.*;
 import com.example.noticeboard.domain.user.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +20,14 @@ public class UserController {
     //로그인
 
     //회원 탈퇴
+    @DeleteMapping("/users/{user-id}")
+    public ResponseEntity<Void> withdraw(
+            @PathVariable Long userId,
+            @Valid @RequestParam UserDeleteRequest request,
+            @PathVariable("user-id") String parameter) {
+        userService.wirthdraw(request.email(), request.passord());
+        return ResponseEntity.noContent().build();  //회원 탈퇴 되었습니다. 메시지로 변경
+    }
 
     //사용자 조회
     @GetMapping("/users/{nickname}")

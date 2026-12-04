@@ -15,17 +15,23 @@ import java.time.Clock;
 public class UserService {
 
     private final UserRepostiroy userRepostiroy;
-    private final Clock clock;
 
     public UserService(UserRepostiroy userRepostiroy) {
         this.userRepostiroy = userRepostiroy;
     }
 
-    @Autowired
-    public UserService(UserRepostiroy userRepostiroy, Clock clock) {
-        this.userRepostiroy = userRepostiroy;
-        this.clock = clock;
-    }
+    //회원 가입
+
+
+    //로그인
+
+
+    //회원 탈퇴
+    @Transactional
+    public void wirthdraw(Long userId, String email, String password) {
+        User user = userRepostiroy.findById(userId)
+                .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
+    }  //탈퇴 성공 메시지 추가
 
     //사용자 조회
     @Transactional(readOnly = true)
@@ -42,4 +48,5 @@ public class UserService {
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
         return null;
     }
+
 }
