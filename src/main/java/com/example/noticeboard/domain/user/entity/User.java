@@ -27,17 +27,21 @@ public class User {
     private String password;
 
     @Column
-    private LocalDate date;
+    private LocalDate createdDate;
 
     @Column
-    private LocalTime time;
+    private LocalTime createdTime;
 
-    public User(String nickname, String email, String password, LocalDate date, LocalTime time) {
+    @Column
+    private LocalDate updatedDate;
+
+    public User(String nickname, String email, String password, LocalDate createdDate, LocalTime createdTime, LocalDate updatedDate) {
         this.nickname = nickname;
         this.email = email;
         this.password = password;
-        this.date = date;
-        this.time = time;
+        this.createdDate = createdDate;
+        this.createdTime = createdTime;
+        this.updatedDate = updatedDate;
     }
 
     protected User() { }
@@ -54,11 +58,15 @@ public class User {
         return password;
     }
 
-    public LocalDate getDate() {
-        return date;
+    public LocalDate getCreatedDate() {
+        return createdDate;
     }
 
-    public LocalTime getTime() {
-        return time;
+    public LocalTime getCreatedTime() {
+        return createdTime;
+    }
+
+    public LocalDate getUpdatedDate() {
+        return updatedDate;
     }
 }
