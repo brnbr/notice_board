@@ -1,13 +1,15 @@
 package com.example.noticeboard.domain.user.entity;
 
-import com.example.noticeboard.global.common.BaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 @Entity
 @Table
-public class User extends BaseEntity {
+public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,10 +26,18 @@ public class User extends BaseEntity {
     @Size(min = 8, max =15)
     private String password;
 
-    public User(String nickname, String email, String password) {
+    @Column
+    private LocalDate date;
+
+    @Column
+    private LocalTime time;
+
+    public User(String nickname, String email, String password, LocalDate date, LocalTime time) {
         this.nickname = nickname;
         this.email = email;
         this.password = password;
+        this.date = date;
+        this.time = time;
     }
 
     protected User() { }
