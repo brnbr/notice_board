@@ -1,10 +1,9 @@
-package com.example.noticeboard.domain.user.dto;
+package com.example.noticeboard.domain.user.presentation.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-//record는 불변
 public record UserCreateRequest(
 
         @NotBlank
