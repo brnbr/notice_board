@@ -1,4 +1,4 @@
-package com.example.noticeboard.domain.user.dto;
+package com.example.noticeboard.domain.user.presentation.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -11,6 +11,6 @@ public record UserDeleteRequest(
 
         @NotBlank
         @Size(min = 8, max = 15)
-        String passord
+        String password
 ) {
 }
