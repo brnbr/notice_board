@@ -34,20 +34,6 @@ public class UserService {
         return UserCreateResponse.from(saved);
     }
 
-    //이메일 중복 확인
-    private void validateEmailNotDuplicated(String email) {
-        if (userRepository.existsByEmail(email)) {
-            throw UserErrorCode.DUPLICATED_EMAIL.toException();
-        }
-    }
-
-    //닉네임 중복 확인
-    private void validateNicknameNotDuplicated(String nickname) {
-        if (userRepository.existsByNickname(nickname)) {
-            throw UserErrorCode.DUPLICATED_NICKNAME.toException();
-        }
-    }
-
     //회원 조회
     @Transactional(readOnly = true)
     public UserFindResponse findUser(String nickname) {
@@ -97,6 +83,20 @@ public class UserService {
     private void validatePassword(User user, String inputPassword) {
         if (!user.matchPassword(inputPassword)) {
             throw  UserErrorCode.WRONG_PASSWORD.toException();
+        }
+    }
+
+    //이메일 중복 확인
+    private void validateEmailNotDuplicated(String email) {
+        if (userRepository.existsByEmail(email)) {
+            throw UserErrorCode.DUPLICATED_EMAIL.toException();
+        }
+    }
+
+    //닉네임 중복 확인
+    private void validateNicknameNotDuplicated(String nickname) {
+        if (userRepository.existsByNickname(nickname)) {
+            throw UserErrorCode.DUPLICATED_NICKNAME.toException();
         }
     }
 }
