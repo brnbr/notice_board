@@ -1,4 +1,4 @@
-package com.example.noticeboard.domain.user.infara;
+package com.example.noticeboard.domain.user.infra;
 
 import com.example.noticeboard.domain.user.domain.User;
 import jakarta.persistence.*;
@@ -51,6 +51,6 @@ public class UserJpaEntity {
     }
 
     public User toModel() {
-        return new User(id, nickname, email, password);
+        return new User(id, nickname, email, password, createdDate, updatedDate);
     }
 }
