@@ -1,19 +1,14 @@
 package com.example.noticeboard.domain.user.infra;
 
 import com.example.noticeboard.domain.user.domain.User;
+import com.example.noticeboard.global.common.BaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
-import java.time.LocalDate;
 
 @Entity
 @Table(name = "users")
-@EntityListeners(AuditingEntityListener.class)
-public class UserJpaEntity {
+public class UserJpaEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -31,14 +26,6 @@ public class UserJpaEntity {
     @Size(min = 8, max = 15)
     private String password;
 
-    @Column(updatable = false)
-    @CreatedDate
-    private LocalDate createdDate;
-
-    @Column
-    @LastModifiedDate
-    private LocalDate updatedDate;
-
     protected UserJpaEntity() {}
 
     public static UserJpaEntity from(User user) {
@@ -51,6 +38,14 @@ public class UserJpaEntity {
     }
 
     public User toModel() {
-        return new User(id, nickname, email, password, createdDate, updatedDate);
+        return new User(id, nickname, email, password, getCreatedDate(), getUpdatedDate());
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getNickname() {
+        return nickname;
     }
 }
