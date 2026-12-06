@@ -1,5 +1,6 @@
 package com.example.noticeboard.domain.user.domain;
 
+import com.example.noticeboard.domain.user.exception.UserErrorCode;
 
 import java.time.LocalDate;
 
@@ -31,9 +32,11 @@ public class User {
         this.nickname = nickname;
     }
 
-    //비밀번호 검사
-    public boolean matchPassword(String inputPassword) {
-        return this.password.equals(inputPassword);
+    //비밀번호 확인
+    public void validatePassword(String inputPassword) {
+        if (!this.password.equals(inputPassword)) {
+            throw  UserErrorCode.WRONG_PASSWORD.toException();
+        }
     }
 
     public Long getId() {

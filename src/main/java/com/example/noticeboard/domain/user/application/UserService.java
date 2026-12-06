@@ -4,7 +4,6 @@ import com.example.noticeboard.domain.user.domain.User;
 import com.example.noticeboard.domain.user.domain.UserRepository;
 import com.example.noticeboard.domain.user.exception.UserErrorCode;
 import com.example.noticeboard.domain.user.presentation.dto.*;
-import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,7 +50,7 @@ public class UserService {
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
 
         //비밀번호 확인
-        validatePassword(user, request.password());
+        user.validatePassword(request.password());
 
         String newNickname = request.nickname();
 
@@ -67,23 +66,15 @@ public class UserService {
         return UserUpdateResponse.from(updated);
     }
 
-
-    //회원 탈퇴
+    //회원 탈퇴 - 탈퇴할 때 글은 어떻게 하나?
     @Transactional
-    public void withdraw(@Valid UserDeleteRequest request) {
+    public void withdraw(UserDeleteRequest request) {
         //존재 확인
         User user = userRepository.findByEmail(request.email())
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
 
-        validatePassword(user, request.password());
+        user.validatePassword(request.password());
         userRepository.delete(user);
-    }
-
-    //비밀번호 확인
-    private void validatePassword(User user, String inputPassword) {
-        if (!user.matchPassword(inputPassword)) {
-            throw  UserErrorCode.WRONG_PASSWORD.toException();
-        }
     }
 
     //이메일 중복 확인
