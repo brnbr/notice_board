@@ -24,11 +24,8 @@ public class PostController {
 
     //게시물 조회
     @GetMapping("/posts/{title}")
-    public ResponseEntity<PostFindResponse> getPost(
-            @PathVariable String title,
-            @Valid @RequestBody PostFindRequest request
-    ) {
-        PostFindResponse response = postService.search(title);
+    public ResponseEntity<PostGetResponse> getPost(@PathVariable String title) {
+        PostGetResponse response = postService.search(title);
         return ResponseEntity.ok(response);
     }
 

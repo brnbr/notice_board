@@ -7,7 +7,7 @@ import java.time.LocalDate;
 public record PostUpdateResponse(
         String title,
         String content,
-        String writer,
+        String postWriter,
         LocalDate updateDate
 ) {
     public static PostUpdateResponse from(Post post) {

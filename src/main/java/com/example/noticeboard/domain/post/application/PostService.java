@@ -35,12 +35,12 @@ public class PostService {
 
     //게시물 조회
     @Transactional(readOnly = true)
-    public PostFindResponse search(String title) {
+    public PostGetResponse search(String title) {
         //존재 확인
         Post post = postRepository.findByTitle(title)
                 .orElseThrow(PostErrorCode.POST_NOT_FOUND::toException);
 
-        return PostFindResponse.from(post);
+        return PostGetResponse.from(post);
     }
 
     //게시물 수정 - 제목 중복되면/부분 일치면 어떻게 찾음? 수정하기

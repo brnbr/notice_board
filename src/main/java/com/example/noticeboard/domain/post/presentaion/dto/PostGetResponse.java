@@ -4,14 +4,14 @@ import com.example.noticeboard.domain.post.domain.Post;
 
 import java.time.LocalDate;
 
-public record PostFindResponse(
+public record PostGetResponse(
         String title,
         String content,
-        String author,
+        String postWriter,
         LocalDate createdDate
 ) {
-    public static PostFindResponse from(Post post) {
-        return new PostFindResponse(
+    public static PostGetResponse from(Post post) {
+        return new PostGetResponse(
                 post.getTitle(),
                 post.getContent(),
                 post.getNickname(),
