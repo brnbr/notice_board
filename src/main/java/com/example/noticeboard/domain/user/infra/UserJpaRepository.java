@@ -1,6 +1,5 @@
 package com.example.noticeboard.domain.user.infra;
 
-import com.example.noticeboard.domain.user.domain.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
