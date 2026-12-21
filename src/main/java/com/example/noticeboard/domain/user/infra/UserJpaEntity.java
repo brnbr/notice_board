@@ -15,10 +15,6 @@ public class UserJpaEntity extends BaseEntity {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    @Size(min = 2, max = 10)
-    private String nickname;
-
-    @Column(nullable = false, unique = true)
     @Email
     private String email;
 
@@ -31,21 +27,18 @@ public class UserJpaEntity extends BaseEntity {
     public static UserJpaEntity from(User user) {
         UserJpaEntity entity = new UserJpaEntity();
         entity.id = user.getId();
-        entity.nickname = user.getNickname();
         entity.email = user.getEmail();
         entity.password = user.getPassword();
         return entity;
     }
 
     public User toModel() {
-        return new User(id, nickname, email, password, getCreatedDate(), getUpdatedDate());
+        return new User(id, email, password, getCreatedDate());
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getNickname() {
-        return nickname;
-    }
+
 }

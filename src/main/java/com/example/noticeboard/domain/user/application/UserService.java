@@ -1,5 +1,9 @@
 package com.example.noticeboard.domain.user.application;
 
+import com.example.noticeboard.domain.user.application.dto.UserCreateDto;
+import com.example.noticeboard.domain.user.application.dto.UserDeleteDto;
+import com.example.noticeboard.domain.user.application.dto.UserDto;
+import com.example.noticeboard.domain.user.application.dto.UserUpdateDto;
 import com.example.noticeboard.domain.user.domain.User;
 import com.example.noticeboard.domain.user.domain.UserRepository;
 import com.example.noticeboard.domain.user.exception.UserErrorCode;
@@ -16,78 +20,55 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    //회원 가입
+    //회원 등록
     @Transactional
-    public UserCreateResponse signup(UserCreateRequest request) {
-        //중복 확인
-        validateEmailNotDuplicated(request.email());
-        validateNicknameNotDuplicated(request.nickname());
-
+    public UserDto signup(UserCreateDto dto) {
+        //중복 확인도 해야함
         User user = User.register(
-                request.nickname(),
-                request.email(),
-                request.password()
+                dto.email(),
+                dto.password()
         );
-        User saved = userRepository.save(user);
 
-        return UserCreateResponse.from(saved);
+        User saved = userRepository.save(user);
+        return UserDto.from(saved);
     }
 
     //회원 조회
     @Transactional(readOnly = true)
-    public UserFindResponse findUser(String nickname) {
-        //존재 확인
-        User user = userRepository.findByNickname(nickname)
+    public UserDto findUser(String email) {
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
-        return UserFindResponse.from(user);
+
+        return UserDto.from(user);
     }
 
     //회원 정보 수정
     @Transactional
-    public UserUpdateResponse updateUser(String nickname, UserUpdateRequest request) {
+    public void updateUser(UserUpdateDto dto) {
         //존재 확인
-        User user = userRepository.findByNickname(nickname)
+        User user = userRepository.findByEmail(dto.email())
+                .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
+
+        //비밀번호 확인/변경
+        if (user.isPasswordCorrect(dto.password())) {
+            user.updatePassword(dto.newPassword());
+            userRepository.save(user);
+        } else
+            throw UserErrorCode.WRONG_PASSWORD.toException();
+
+    }
+
+    //회원 탈퇴
+    @Transactional
+    public void withdraw(UserDeleteDto dto) {
+        //존재 확인
+        User user = userRepository.findByEmail(dto.email())
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
 
         //비밀번호 확인
-        user.validatePassword(request.password());
-
-        String newNickname = request.nickname();
-
-        //새 닉네임 중복 확인
-        if (!newNickname.equals(user.getNickname())) {
-            validateNicknameNotDuplicated(newNickname);
-        }
-
-        user.update(newNickname);
-
-        User updated = userRepository.save(user);
-
-        return UserUpdateResponse.from(updated);
-    }
-
-    //회원 탈퇴 - 탈퇴할 때 글은 어떻게 하나?
-    @Transactional
-    public void withdraw(UserDeleteRequest request) {
-        //존재 확인
-        User user = userRepository.findByEmail(request.email())
-                .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
-
-        user.validatePassword(request.password());
-        userRepository.delete(user);
-    }
-
-    //이메일 중복 확인
-    private void validateEmailNotDuplicated(String email) {
-        if (userRepository.existsByEmail(email)) {
-            throw UserErrorCode.DUPLICATED_EMAIL.toException();
-        }
-    }
-
-    //닉네임 중복 확인
-    private void validateNicknameNotDuplicated(String nickname) {
-        if (userRepository.existsByNickname(nickname)) {
-            throw UserErrorCode.DUPLICATED_NICKNAME.toException();
-        }
+        if (user.isPasswordCorrect(dto.password())) {
+            userRepository.delete(user);
+        }else
+            throw UserErrorCode.WRONG_PASSWORD.toException();
     }
 }

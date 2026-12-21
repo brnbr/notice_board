@@ -24,7 +24,7 @@ public class PostService {
     //게시물 작성
     @Transactional
     public PostCreateResponse posting(PostCreateRequest request) {
-        //userid 가져오기
+        //userid 가져오기 - 변수명 수정했음
         User user = userRepository.findByNickname(request.writer())
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
 
