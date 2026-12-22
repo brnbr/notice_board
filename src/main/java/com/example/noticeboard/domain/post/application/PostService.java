@@ -1,9 +1,12 @@
 package com.example.noticeboard.domain.post.application;
 
+import com.example.noticeboard.domain.post.application.dto.PostCreateDto;
+import com.example.noticeboard.domain.post.application.dto.PostDeleteDto;
+import com.example.noticeboard.domain.post.application.dto.PostDto;
+import com.example.noticeboard.domain.post.application.dto.PostUpdateDto;
 import com.example.noticeboard.domain.post.domain.Post;
 import com.example.noticeboard.domain.post.domain.PostRepository;
 import com.example.noticeboard.domain.post.exception.PostErrorCode;
-import com.example.noticeboard.domain.post.presentaion.dto.*;
 import com.example.noticeboard.domain.user.domain.User;
 import com.example.noticeboard.domain.user.domain.UserRepository;
 import com.example.noticeboard.domain.user.exception.UserErrorCode;
@@ -23,58 +26,62 @@ public class PostService {
 
     //게시물 작성
     @Transactional
-    public PostCreateResponse posting(PostCreateRequest request) {
-        //userid 가져오기 - 변수명 수정했음
-        User user = userRepository.findByNickname(request.writer())
+    public PostDto posting(PostCreateDto dto) {
+        //회원 확인
+        User user = userRepository.findByEmail(dto.email())
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
 
-        Post post = Post.create(request.title(), request.content(), user.getId(), user.getNickname());
+        //게시물 등록
+        Post post = Post.create(
+                dto.title(),
+                dto.content(),
+                dto.email()
+        );
 
-        return PostCreateResponse.from(postRepository.save(post));
+        Post saved = postRepository.save(post);
+        return PostDto.from(saved);
     }
 
     //게시물 조회
     @Transactional(readOnly = true)
-    public PostGetResponse search(String title) {
-        //존재 확인
+    public PostDto search(String title) {
         Post post = postRepository.findByTitle(title)
                 .orElseThrow(PostErrorCode.POST_NOT_FOUND::toException);
 
-        return PostGetResponse.from(post);
+        return PostDto.from(post);
     }
 
-    //게시물 수정 - 제목 중복되면/부분 일치면 어떻게 찾음? 수정하기
+    //게시물 수정
     @Transactional
-    public PostUpdateResponse edit(String title, PostUpdateRequest request) {
-        //존재 확인
+    public PostDto edit(String title, PostUpdateDto dto) {
         Post post = postRepository.findByTitle(title)
                 .orElseThrow(PostErrorCode.POST_NOT_FOUND::toException);
 
-        //비밀번호 확인
-        User writer = userRepository.findByNickname(post.getNickname())
+        User writer = userRepository.findByEmail(post.getEmail())
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
 
-        writer.validatePassword(request.password());
+        if (!writer.isPasswordCorrect(dto.password())) {
+            throw UserErrorCode.WRONG_PASSWORD.toException();
+        }
 
-        post.update(request.title(), request.content());
+        post.update(dto.title(), dto.content());
 
-        Post updated = postRepository.save(post);
-
-        return PostUpdateResponse.from(updated);
+        return PostDto.from(postRepository.save(post));
     }
 
     //게시물 삭제
     @Transactional
-    public void delete(PostDeleteRequest request) {
-        //존재 확인
-        Post post = postRepository.findByTitle(request.title())
+    public void delete(String title, PostDeleteDto dto) {
+        Post post = postRepository.findByTitle(title)
                 .orElseThrow(PostErrorCode.POST_NOT_FOUND::toException);
 
-        //비밀번호 확인
-        User writer = userRepository.findByNickname(post.getNickname())
+        User writer = userRepository.findByEmail(post.getEmail())
                 .orElseThrow(UserErrorCode.USER_NOT_FOUND::toException);
 
-        writer.validatePassword(request.password());
+        if (!writer.isPasswordCorrect(dto.password())) {
+            throw UserErrorCode.WRONG_PASSWORD.toException();
+        }
+
         postRepository.delete(post);
     }
 }

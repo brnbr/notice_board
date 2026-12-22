@@ -7,14 +7,14 @@ import java.time.LocalDate;
 public record PostUpdateResponse(
         String title,
         String content,
-        String postWriter,
+        String email,
         LocalDate updateDate
 ) {
     public static PostUpdateResponse from(Post post) {
         return new PostUpdateResponse(
                 post.getTitle(),
                 post.getContent(),
-                post.getNickname(),
+                post.getEmail(),
                 post.getUpdatedDate()
         );
     }

@@ -38,6 +38,6 @@ public class PostJpaEntity extends BaseEntity {
     }
 
     public Post toModel() {
-        return new Post(id, title, content, user.getId(), user.getNickname(), getCreatedDate(), getUpdatedDate());
+        return new Post(id, title, content, user.getId(), getCreatedDate(), getUpdatedDate());
     }
 }

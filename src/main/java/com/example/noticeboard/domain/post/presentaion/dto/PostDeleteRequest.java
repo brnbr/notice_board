@@ -1,7 +1,8 @@
 package com.example.noticeboard.domain.post.presentaion.dto;
 
 public record PostDeleteRequest(
-        String nickname,
+        String title,
+        String email,
         String password
 ) {
 }
