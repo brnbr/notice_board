@@ -11,10 +11,8 @@ public enum UserErrorCode implements ErrorCode {
 
     //400
     DUPLICATED_EMAIL(HttpStatus.BAD_REQUEST, "중복된 이메일 입니다."),
-    DUPLICATED_NICKNAME(HttpStatus.BAD_REQUEST, "중복된 닉네임 입니다."),
 
     EMPTY_EMAIL(HttpStatus.BAD_REQUEST, "이메일을 입력하세요"),
-    EMPTY_NICKNAME(HttpStatus.BAD_REQUEST, "닉네임을 입력하세요"),
     EMPTY_PASSWORD(HttpStatus.BAD_REQUEST, "비밀번호를 입력하세요"),
 
     WRONG_EMAIL(HttpStatus.BAD_REQUEST, "이메일 주소를 다시 확인하세요."),
